@@ -128,22 +128,15 @@
                     <div class="project-section-line"></div>
 
                     <p>
-                        This is where you will introduce your project
-                        and explain its overall story, concept, or
-                        creative purpose.
-                    </p>
+                      A fifteen-year-old girl who can see spirits and otherworldly threats is forced to confront her heritage and hidden destiny she has spent years avoiding when a mysterious protector disappears and an entity called Severance begins tearing her world apart.
+                  </p>
 
                     <p>
-                        Describe the world, characters, themes,
-                        and ideas that inspired the project.
-                        Explain what makes the work unique
-                        and what you hope audiences experience.
-                    </p>
+                      Age range: 13–18 years old Teenagers navigating identity, belonging, independence, family expectations, cultural heritage, and uncertainty about their future.
+                  </p>
 
                     <p>
-                        You can also include information about
-                        the project's intended audience,
-                        artistic direction, or narrative goals.
+                    
                     </p>
 
                 </div>
@@ -511,5 +504,111 @@
     </article>
 
 </main>
+	
+<!-- ***************PROJECT IMAGE MODAL*************** -->
+
+<div id="project-image-modal" class="image-modal">
+
+    <button type="button" class="modal-close"
+            aria-label="Close expanded image">
+        &times;
+    </button>
+
+    <img id="project-expanded-image"
+         class="expanded-image" alt="">
+
+</div>
+
+	
+<script>
+
+/* ***************PROJECT IMAGE GALLERY*************** */
+
+const projectModal = document.getElementById("project-image-modal");
+
+const expandedImage = document.getElementById("project-expanded-image");
+
+const closeButton = projectModal.querySelector(".modal-close");
+
+let selectedImage = null;
+
+
+/* OPEN EXPANDED IMAGE */
+
+document.querySelectorAll(".project-image-gallery img").forEach(image => {
+
+    image.tabIndex = 0;
+    image.setAttribute("role", "button");
+
+    function openImage() {
+
+        selectedImage = image;
+
+        expandedImage.src = image.src;
+        expandedImage.alt = image.alt;
+
+        projectModal.style.display = "flex";
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+
+    }
+
+    image.addEventListener("click", openImage);
+
+    image.addEventListener("keydown", event => {
+
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openImage();
+        }
+
+    });
+
+});
+
+
+/* CLOSE EXPANDED IMAGE */
+
+function closeProjectModal() {
+
+    projectModal.style.display = "none";
+
+    document.body.style.overflow = "";
+
+    if (selectedImage) {
+        selectedImage.focus();
+    }
+
+}
+
+closeButton.addEventListener("click", closeProjectModal);
+
+
+/* CLICK OUTSIDE TO CLOSE */
+
+projectModal.addEventListener("click", event => {
+
+    if (event.target === projectModal) {
+        closeProjectModal();
+    }
+
+});
+
+
+/* ESCAPE KEY TO CLOSE */
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape" &&
+        projectModal.style.display === "flex") {
+        closeProjectModal();
+    }
+
+});
+
+</script>
+
 </body>
 </html>
