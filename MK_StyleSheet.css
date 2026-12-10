@@ -1758,6 +1758,44 @@ main section h2 {
 
 /* Responsive Presentation */
 
+\
+/* PRESENTATION LINK */
+
+.project-presentation-links {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* PRESENTATION BUTTON */
+
+.project-presentation-button {
+    display: inline-block;
+    padding: 12px 30px;
+
+    background: var(--navy);
+    color: var(--cream);
+
+    border: 1px solid var(--gold);
+    border-radius: var(--card-radius);
+
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+/* PRESENTATION BUTTON HOVER */
+
+.project-presentation-button:hover {
+    background: var(--ocean-blue);
+    color: var(--cream);
+    border-color: var(--gold);
+}
+
+
 @media screen and (max-width: 700px) {
 
     .project-presentation {
