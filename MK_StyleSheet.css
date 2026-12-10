@@ -1684,10 +1684,21 @@ main section h2 {
     border: 1px solid var(--gold);
     border-radius: 3px;
     transition: transform 0.3s ease;
+    cursor: zoom-in;
 }
 
 .project-image-gallery img:hover {
     transform: scale(1.02);
+}
+
+.project-image-gallery img:focus-visible {
+    outline: 2px solid var(--ocean-blue);
+    outline-offset: 3px;
+}
+
+#project-image-modal .modal-close {
+    background: transparent;
+    border: none;
 }
 
 .project-main-video {
