@@ -1,86 +1,185 @@
+
 <!doctype html>
-<html>
+<html lang="en">
 
 <head>
+
     <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon"
+          type="image/png"
+          href="Images/NavLogo.png">
 
     <link rel="stylesheet" href="MK_StyleSheet.css">
 
     <title>Contact | MK Studio</title>
+
 </head>
 
+
 <body>
-/* ***********Navigation Bar Begins*************** */
-	<nav>
-    	<ul class="nav-links nav-left">
-        	<li><a href="index.html">Home</a></li>
-            <li><a href="portfolio.html">Portfolio</a></li>
-            <li><a href="projects.html">Projects</a></li>
-    	</ul>
-    	<div class="logo">
-        	<a href="index.html">
-            	<img src="Images/NavLogo.png" alt="MK Studio Logo">
-        	</a>
-    	</div>
-    	<ul class="nav-links nav-right">
-        	<li><a href="about.html">About</a></li>
-            <li><a href="terms.html">Terms of Service</a></li>
-        	<li><a href="contact.html">Contact</a></li>
-    	</ul>
-
-	</nav>
-/* ***********Navigation Bar Ends*************** */
 
 
-    <main class="contact-page">
+<!-- ***********Navigation Bar Begins*************** -->
+
+<nav>
+
+    <ul class="nav-links nav-left">
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="projects.html">Projects</a></li>
+
+    </ul>
+
+    <div class="logo">
+
+        <a href="index.html">
+
+            <img src="Images/NavLogo.png"
+                 alt="MK Studio Logo">
+
+        </a>
+
+    </div>
+
+    <ul class="nav-links nav-right">
+
+        <li><a href="about.html">About</a></li>
+        <li><a href="terms.html">Terms of Service</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- ***********Navigation Bar Ends*************** -->
+
+
+<main class="contact-page">
 
     <section class="contact-section">
 
+
+        <!-- CONTACT HEADING -->
+
         <div class="contact-heading">
-            <h1 class="section-title">LET'S SET SAIL<br>TOGETHER</h1>
+
+            <h1 class="section-title">
+                LET'S SET SAIL<br>TOGETHER
+            </h1>
 
             <p>
-                Feel free to leave me a message via the form, or reach me at
+                Feel free to leave me a message via the
+                form, or reach me at
             </p>
 
-            <a href="mailto:yourname@email.com" class="contact-email">
+            <a href="mailto:mk.studio.artz@gmail.com"
+               class="contact-email">
+
                 mk.studio.artz@gmail.com
+
             </a>
 
             <p class="contact-tagline">
+
                 Let's create something new together.
+
             </p>
+
         </div>
 
 
-        <form class="contact-form">
+        <!-- ***********CONTACT FORM BEGINS*********** -->
+
+        <form class="contact-form"
+              action="https://formsubmit.co/mk.studio.artz@gmail.com"
+              method="POST">
+
+
+            <!-- EMAIL CONFIGURATION -->
+
+            <input type="hidden"
+                   name="_subject"
+                   value="New Message from MK Studio Website">
+
+            <input type="hidden"
+                   name="_template"
+                   value="table">
+
+
+            <!-- SPAM PROTECTION -->
+
+            <input type="text"
+                   name="_honey"
+                   style="display: none;"
+                   tabindex="-1"
+                   autocomplete="off">
+
 
             <!-- ROW 1 -->
-            <div class="form-group">
-                <label for="name">Name*</label>
-                <input type="text" id="name" name="name" required>
-            </div>
 
             <div class="form-group">
+
+                <label for="name">Name*</label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       autocomplete="name"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
                 <label for="email">Email Address*</label>
-                <input type="email" id="email" name="email" required>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       autocomplete="email"
+                       required>
+
             </div>
 
 
             <!-- ROW 2 -->
-            <div class="form-group">
-                <label for="phone">Phone Number</label>
-                <input type="tel" id="phone" name="phone">
-            </div>
 
             <div class="form-group">
-                <label for="subject">What's this regarding?*</label>
-                <input type="text" id="subject" name="subject" required>
+
+                <label for="phone">Phone Number</label>
+
+                <input type="tel"
+                       id="phone"
+                       name="phone"
+                       autocomplete="tel">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="subject">
+                    What's this regarding?*
+                </label>
+
+                <input type="text"
+                       id="subject"
+                       name="subject"
+                       required>
+
             </div>
 
 
             <!-- FULL WIDTH MESSAGE -->
+
             <div class="form-group form-message">
+
                 <label for="message">Message*</label>
 
                 <textarea
@@ -88,18 +187,59 @@
                     name="message"
                     rows="8"
                     required></textarea>
+
             </div>
 
+
+            <!-- SUBMIT BUTTON -->
 
             <div class="form-submit">
-                <button type="submit">SUBMIT</button>
+
+                <button type="submit">
+                    SUBMIT
+                </button>
+
             </div>
 
+
         </form>
+
+        <!-- ***********CONTACT FORM ENDS*********** -->
+
 
     </section>
 
 </main>
+
+
+<!-- ***************MK STUDIO FOOTER*************** -->
+
+<footer class="studio-footer">
+
+    <a href="index.html">
+
+        <img src="Images/NavLogo.png"
+             alt="MK Studio Home">
+
+    </a>
+
+    <p class="studio-motto">
+
+        Art inspired by the journeys we take and
+        the stories life leaves behind.
+
+    </p>
+
+    <p class="studio-copyright">
+
+        &copy; 2026 MK Studio
+
+    </p>
+
+</footer>
+
+<!-- ***************FOOTER ENDS*************** -->
+
 
 </body>
 
