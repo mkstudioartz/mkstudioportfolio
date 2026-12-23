@@ -84,15 +84,10 @@ body {
         Times,
         "Times New Roman",
         serif;
-
     background: var(--bg);
-
     color: var(--dark-text);
-
     cursor: url("Images/AnchorMouseIconSmall.png") 0 0, auto;
-
     line-height: 1.5;
-
 }
 
 /* ************************Links******************** */
