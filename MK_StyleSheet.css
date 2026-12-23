@@ -4,7 +4,7 @@
 
 /* CSS Document */
 
-/* =========================================================GLOBAL RESET========================================================= */
+/* ******************************Styling********************** */
 
 * {
     margin: 0;
@@ -46,8 +46,6 @@
         #69b9ed
     );
 
-    /* ADDITIONAL SHARED STYLING */
-
     --overlay: rgba(36, 44, 70, 0.80);
     --overlay-dark: rgba(36, 44, 70, 0.92);
     --border: 2px solid var(--gold);
@@ -57,7 +55,7 @@
 }
 
 .section-title {
-    font-size: 4rem;
+    font-size: 48pt;
     text-align: center;
     margin-top: 5px;
     margin-bottom: 20px;
@@ -69,6 +67,10 @@
 }
 
 /**************************Color Palette End*******************************/
+
+
+
+
 
 
 /**************************Fonts*******************************/
@@ -93,8 +95,7 @@ body {
 
 }
 
-
-/* =========================================================SHARED LINKS========================================================= */
+/* ************************Links******************** */
 
 a {
     transition:
@@ -104,7 +105,7 @@ a {
 }
 
 
-/* =========================================================SHARED ACCESSIBILITY========================================================= */
+/* **********************Accessibility*************** */
 
 a:focus-visible,
 button:focus-visible,
@@ -113,30 +114,41 @@ input:focus-visible,
 textarea:focus-visible {
     outline: 2px solid var(--ocean-blue);
     outline-offset: 4px;
-
 }
 
 /**************************Font Ends*******************************/
 
 
+
+
+
+
+
+
 /**************************Navigation*******************************/
+
 nav {
-    width: 100%;
-    height: 85px;
+    width: 80%;
+    height: auto;
+	aspect-ratio: 1920 / 141;
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 10px;
+	left: 50%;
+	transform: translateX(-50%);
     z-index: 8;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     padding: 0 7%;
-    background: var(--cream);
-    border-bottom: 1px solid var(--gold);
+	background-image: url("Images/NavBar.png");
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: 100% 100%;
+	background-color: transparent;
+	border: none;
 }
 
-
-/* =========================================================NAVIGATION LOGO========================================================= */
+/* *********************Navigation Logo**************************/
 
 .logo {
     width: 80px;
@@ -147,11 +159,9 @@ nav {
     z-index: 10;
 }
 
-
 .logo a {
     display: block;
 }
-
 
 .logo img {
     width: 100%;
@@ -159,48 +169,78 @@ nav {
     display: block;
 }
 
-
-/* =========================================================NAVIGATION LINKS========================================================= */
+/***************Navigation Links********************************/
 
 .nav-links {
     list-style: none;
     display: flex;
     align-items: center;
-    gap: 2.5rem;
+    gap: 30pt;
 }
-
 
 .nav-left {
     justify-content: flex-end;
     padding-right: 45px;
 }
 
-
 .nav-right {
     justify-content: flex-start;
     padding-left: 45px;
 }
 
-
 .nav-links li a {
     position: relative;
-    font-size: 1.05rem;
+    display: inline-block;
+    font-size: 15pt;
     font-weight: 500;
     color: var(--navy);
     text-decoration: none;
     transition: var(--transition);
+    isolation: isolate;
+    white-space: nowrap;
 }
 
+/* Navigation Hover Benner */
 
-
-/* NAVIGATION HOVER */
-
-.nav-links li a:hover {
-    color: var(--ocean-blue);
+.nav-links li a::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100px;
+	height: 115px;
+    background-image: url("Images/NavBarBanner.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    transform: translate(-50%, -145%);
+    clip-path: inset(100% 0 0 0);
+    opacity: 0;
+    transition:
+        transform 0.4s ease,
+        clip-path 0.4s ease,
+        opacity 0.3s ease;
+    z-index: -1;
+    pointer-events: none;
 }
 
+/* Banner Slide */
 
-/* NAVIGATION UNDERLINE */
+.nav-links li a:hover::before,
+.nav-links li a:focus-visible::before {
+    transform: translate(-50%, -45%);
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+}
+
+/* Navigation Hover */
+
+.nav-links li a:hover,
+.nav-links li a:focus-visible {
+    color: var(--cream);
+}
+
+/* Navigation Underline */
 
 .nav-links li a::after {
     content: "";
@@ -212,7 +252,6 @@ nav {
     background: var(--gold);
     transition: width var(--transition);
 }
-
 
 .nav-links li a:hover::after {
     width: 100%;
@@ -230,7 +269,6 @@ header {
     position: relative;
 }
 
-
 header img {
     position: absolute;
     width: 100%;
@@ -238,23 +276,27 @@ header img {
     bottom: 0;
 }
 
-
 #one {
     z-index: 6;
 }
 
-
 #two {
     z-index: 5;
 }
-
 
 #three {
     z-index: 4;
 }
 
 
-/*************************SET SAIL OVERLAY*************************/
+
+
+
+
+
+
+
+/*************************Set Sail Overlay*************************/
 
 .set-sail {
     position: absolute;
@@ -268,7 +310,7 @@ header img {
     text-align: right;
 }
 
-/* =========================================================REEL / CV BUTTONS========================================================= */
+/************Reel/Resume Buttons*****************************/
 
 .set-sail-buttons {
     display: flex;
@@ -281,14 +323,14 @@ header img {
 .sail-btn {
     display: inline-block;
     padding: 14px 32px;
-    font-size: 1rem;
+    font-size: 12pt;
     letter-spacing: 2px;
     text-decoration: none;
     border: 1px solid var(--gold);
     transition: var(--transition);
 }
 
-/* PRIMARY BUTTON */
+/* Primary Button*/
 
 .sail-btn--primary {
     background: var(--navy);
@@ -301,7 +343,7 @@ header img {
     border-color: var(--gold);
 }
 
-/* SECONDARY BUTTON */
+/* Secondary Button */
 
 .sail-btn--secondary {
     background: rgba(239, 227, 219, 0.90);
@@ -315,9 +357,7 @@ header img {
     border-color: var(--gold);
 }
 
-/* =========================================================
-   SOCIAL TILES
-   ========================================================= */
+/******************Social Media Tiles****************************/
 
 .social-row {
     display: flex;
@@ -348,14 +388,14 @@ header img {
     border-color: var(--sky-blue);
 }
 
-/* SOCIAL OVERLAY */
+/* Social Overlay */
 
 .social-tile-overlay {
     position: absolute;
     inset: 0;
     background: var(--overlay);
     color: var(--cream);
-    font-size: 0.85rem;
+    font-size: 10pt;
     font-weight: bold;
     letter-spacing: 1px;
     display: flex;
@@ -371,7 +411,7 @@ header img {
     opacity: 1;
 }
 
-/* =========================================================SET SAIL MOBILE========================================================= */
+/********************Set Sail Mobile*******************/
 
 @media (max-width: 700px) {
     .set-sail {
@@ -380,7 +420,7 @@ header img {
 
     .sail-btn {
         padding: 12px 22px;
-        font-size: 0.9rem;
+        font-size: 11pt;
     }
 
     .social-tile {
@@ -389,10 +429,17 @@ header img {
     }
 }
 
-/*************************SET SAIL OVERLAY Ends*************************/
-
+/*************************Set Sail Overlay Ends*************************/
 
 /**************************Parallax Intro Ends*******************************/
+
+
+
+
+
+
+
+
 
 
 /**************************Main Section*******************************/
@@ -403,22 +450,23 @@ main {
     padding-bottom: 80px;
 }
 
-/* =========================================================
-   MAIN HEADINGS
-   ========================================================= */
+/*************************Main Headings*******************************/
 
 main section h2 {
     color: var(--navy);
-    font-size: 4rem;
+    font-size: 48pt;
     text-align: center;
 }
 
 /**************************Main Section Ends*******************************/
 
 
-/**************************Carousel*******************************/
 
-/* =========================================================HORIZONTAL DIVIDER========================================================= */
+
+
+
+/*******************************Dividers*******************************/
+/*Horizontal Divide*/
 
 .horizontal-line {
     width: 90%;
@@ -427,8 +475,7 @@ main section h2 {
     margin: 0 auto;
 }
 
-
-/* =========================================================ROPE DIVIDER========================================================= */
+/*Rope Divider */
 
 .rope-divider {
     display: block;
@@ -437,7 +484,11 @@ main section h2 {
     margin: 50px auto;
 }
 
-/* =========================================================CAROUSEL CONTAINER========================================================= */
+
+/**************************Carousel*******************************/
+
+
+/*Carousel Container*/
 
 .illustration-carousel {
     width: 90%;
@@ -447,7 +498,7 @@ main section h2 {
     position: relative;
 }
 
-/* =========================================================CAROUSEL GROUP========================================================= */
+/*Carousel Group*/
 
 .illustration-group {
     display: flex;
@@ -460,7 +511,7 @@ main section h2 {
     will-change: transform;
 }
 
-/* =========================================================CAROUSEL CARDS========================================================= */
+/* *******************Card Format************************ */
 
 .card {
     position: relative;
@@ -468,7 +519,7 @@ main section h2 {
     height: 8em;
     padding: 0;
     background: var(--ocean-blue);
-    font-size: 3rem;
+    font-size: 36pt;
     border-radius: var(--card-radius);
     border: var(--border);
     overflow: hidden;
@@ -481,12 +532,9 @@ main section h2 {
     transition: border-color var(--transition);
 }
 
-
 .card:hover {
     border-color: var(--sky-blue);
 }
-
-/* =========================================================CARD CONTENT========================================================= */
 
 .card-content {
     width: 100%;
@@ -497,8 +545,7 @@ main section h2 {
     overflow: hidden;
 }
 
-
-/* =========================================================CARD IMAGES========================================================= */
+/*Card Images*/
 
 .card-content img {
     display: block;
@@ -509,14 +556,14 @@ main section h2 {
     transition: transform 0.4s ease;
 }
 
-/* IMAGE ZOOM */
+/* Image zoom */
 
 .card:hover .card-content img {
     transform: scale(1.08);
 }
 
 
-/* =========================================================CARD LINKS========================================================= */
+/*Card Link*/
 
 .card-link {
     text-decoration: none;
@@ -524,7 +571,7 @@ main section h2 {
 }
 
 
-/* =========================================================CAROUSEL OVERLAY========================================================= */
+/*Carousel Overlay*/
 
 .card-overlay {
     position: absolute;
@@ -550,7 +597,7 @@ main section h2 {
 /* OVERLAY TITLE */
 
 .card-overlay h3 {
-    font-size: 1.5rem;
+    font-size: 18pt;
     margin-bottom: 10px;
     color: var(--cream);
 }
@@ -559,13 +606,13 @@ main section h2 {
 /* OVERLAY DESCRIPTION */
 
 .card-overlay p {
-    font-size: 0.8rem;
+    font-size: 10pt;
     color: var(--gold);
     letter-spacing: 1px;
 }
 
 
-/* =========================================================INFINITE CAROUSEL ANIMATION========================================================= */
+/* Infinite Carousel Anaimation*/
 
 @keyframes spin {
 
@@ -580,7 +627,15 @@ main section h2 {
 /**************************Carousel Ends*******************************/
 
 
-/*************************INTRODUCTION SECTION*************************/
+
+
+
+
+
+
+
+
+/*************************Intro Section*************************/
 
 .introduction-section {
     width: 90%;
@@ -597,14 +652,14 @@ main section h2 {
 }
 
 .introduction-kicker {
-    font-size: 4rem;
+    font-size: 48pt;
     font-weight: bold;
     margin-bottom: 20px;
     color: var(--ocean-blue);
 }
 
 .introduction-text h2 {
-    font-size: 2.2rem;
+    font-size: 26pt;
     line-height: 1.35;
     text-align: left;
     margin-bottom: 10px;
@@ -612,7 +667,7 @@ main section h2 {
 }
 
 .introduction-description {
-    font-size: 1.2rem;
+    font-size: 14pt;
     line-height: 1.7;
     max-width: 600px;
     margin-bottom: 40px;
@@ -626,7 +681,7 @@ main section h2 {
     background: transparent;
     color: var(--navy);
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 12pt;
     letter-spacing: 2px;
     transition: var(--transition);
 }
@@ -653,7 +708,14 @@ main section h2 {
     object-fit: contain;
 }
 
-/*************************INTRODUCTION SECTION Ends*************************/
+/*************************Introduction Section Ends*************************/
+
+
+
+
+
+
+
 
 /**************************Portfolio*******************************/
 
@@ -690,7 +752,7 @@ main section h2 {
 }
 
 .portfolio-title {
-    font-size: 1.7rem;
+    font-size: 21pt;
     font-weight: bold;
     text-align: center;
     padding: 20px;
@@ -712,41 +774,29 @@ main section h2 {
     transition: opacity var(--transition);
 }
 
-
-/* SHOW OVERLAY */
-
 .portfolio-item:hover .portfolio-overlay,
 .portfolio-item:focus-visible .portfolio-overlay {
     opacity: 1;
 }
 
-
-/* OVERLAY TITLE */
-
 .portfolio-overlay h3 {
-    font-size: 1.5rem;
+    font-size: 18pt;
     margin-bottom: 10px;
     color: var(--cream);
 }
 
-/* OVERLAY DESCRIPTION */
-
 .portfolio-overlay p {
-    font-size: 1rem;
+    font-size: 12pt;
     color: var(--gold);
 }
 
-/****PHOTOGRAPHY PAGE******/
-
-/* PHOTOGRAPHY PAGE */
+/***********************Photography Page**************************/
 
 .photography-page {
     min-height: 100vh;
     background: var(--cream);
     padding: 145px 0 90px;
 }
-
-/* PAGE INTRODUCTION */
 
 .photography-intro {
     width: 90%;
@@ -756,7 +806,7 @@ main section h2 {
 }
 
 .photography-kicker {
-    font-size: 0.85rem;
+    font-size: 10pt;
     letter-spacing: 4px;
     color: var(--ocean-blue);
     margin-bottom: 20px;
@@ -765,12 +815,12 @@ main section h2 {
 .photography-description {
     max-width: 650px;
     margin: 30px auto 0;
-    font-size: 1.15rem;
+    font-size: 14pt;
     line-height: 1.8;
     color: var(--navy);
 }
 
-/* MASONRY PHOTOGRAPHY GALLERY */
+/* Photography Gallery */
 
 .photography-gallery {
     width: 92%;
@@ -780,7 +830,7 @@ main section h2 {
     column-gap: 12px;
 }
 
-/* INDIVIDUAL PHOTO */
+/* Individual Photo */
 
 .photo-item {
     position: relative;
@@ -796,7 +846,7 @@ main section h2 {
     text-align: left;
 }
 
-/* PHOTO IMAGE */
+/* Photo Image */
 
 .photo-item img {
     display: block;
@@ -812,7 +862,7 @@ main section h2 {
     filter: brightness(0.75);
 }
 
-/* PHOTO HOVER OVERLAY */
+/* Overlay */
 
 .photo-overlay {
     position: absolute;
@@ -823,7 +873,7 @@ main section h2 {
     background: rgba(36, 44, 70, 0.30);
     color: var(--cream);
     font-family: inherit;
-    font-size: 1rem;
+    font-size: 12pt;
     letter-spacing: 2px;
     opacity: 0;
     transition: opacity 0.35s ease;
@@ -840,7 +890,7 @@ main section h2 {
     outline-offset: 3px;
 }
 
-/* FULLSCREEN LIGHTBOX */
+/* Fullscreen */
 
 .photo-lightbox {
     display: none;
@@ -857,7 +907,7 @@ main section h2 {
     display: flex;
 }
 
-/* LIGHTBOX IMAGE AND CAPTION */
+/* Lightbox & Captions */
 
 .photo-lightbox-content {
     max-width: 100%;
@@ -878,18 +928,16 @@ main section h2 {
 #photo-caption {
     margin-top: 18px;
     color: var(--cream);
-    font-size: 1rem;
+    font-size: 12pt;
     letter-spacing: 1px;
 }
 
 #photo-counter {
     margin-top: 8px;
     color: var(--gold);
-    font-size: 0.85rem;
+    font-size: 10pt;
     letter-spacing: 2px;
 }
-
-/* LIGHTBOX CONTROLS */
 
 .photo-lightbox-close,
 .photo-lightbox-prev,
@@ -933,7 +981,7 @@ main section h2 {
     right: 20px;
 }
 
-/* BACK TO PORTFOLIO */
+/* Back button */
 
 .photography-bottom {
     text-align: center;
@@ -957,7 +1005,9 @@ main section h2 {
     color: var(--cream);
 }
 
-/* TABLET */
+/*Compatibility*/
+
+/* Tablet */
 
 @media (max-width: 1100px) {
     .photography-gallery {
@@ -965,7 +1015,7 @@ main section h2 {
     }
 }
 
-/* SMALL TABLET */
+/* Small Tablet */
 
 @media (max-width: 800px) {
     .photography-gallery {
@@ -977,7 +1027,7 @@ main section h2 {
     }
 }
 
-/* MOBILE */
+/* Mobile */
 
 @media (max-width: 550px) {
     .photography-gallery {
@@ -1014,7 +1064,7 @@ main section h2 {
     }
 }
 
-/* REDUCED MOTION */
+/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .photo-item img,
@@ -1038,7 +1088,6 @@ main section h2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
-
 }
 
 .gallery-item {
@@ -1072,7 +1121,7 @@ main section h2 {
 }
 
 
-/* IMAGE ZOOM */
+/* Image Zoom */
 
 .gallery-item:hover img {
     transform: scale(1.05);
@@ -1092,14 +1141,11 @@ main section h2 {
     color: var(--cream);
 }
 
-/* SHOW OVERLAY */
+/* Overlay */
 
 .gallery-item:hover .gallery-overlay {
     opacity: 1;
 }
-
-
-/* OVERLAY TITLE */
 
 .gallery-overlay h3 {
     font-size: 1.8rem;
@@ -1267,7 +1313,7 @@ main section h2 {
     }
 }
 
-/***YOUTUBE VIDEO EMBED****/
+/***Youtube Video Embeded****/
 
 /* Main video container */
 
@@ -1327,10 +1373,15 @@ main section h2 {
     }
 
 }
-
-
-
 /**************************Projects Ends*******************************/
+
+
+
+
+
+
+
+
 
 
 /**************************Contact Page*******************************/
@@ -1409,14 +1460,14 @@ main section h2 {
     transition: var(--transition);
 }
 
-/* FORM PLACEHOLDERS */
+/* Form Placeholder */
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
     color: rgba(36, 44, 70, 0.60);
 }
 
-/* FORM FOCUS */
+/* Form Focus */
 
 .form-group input:focus,
 .form-group textarea:focus {
@@ -1450,7 +1501,7 @@ main section h2 {
     transition: var(--transition);
 }
 
-/* BUTTON HOVER */
+/* button hover */
 
 .form-submit button:hover {
     background: var(--ocean-blue);
@@ -1478,7 +1529,6 @@ main section h2 {
     }
 }
 
-
 @media (max-width: 800px) {
 
     .gallery {
@@ -1498,7 +1548,7 @@ main section h2 {
         right: 20px;
     }
 
-    /* INTRODUCTION */
+    /* Intro */
 
     .introduction-section {
         grid-template-columns: 1fr;
@@ -1513,7 +1563,7 @@ main section h2 {
         font-size: 2rem;
     }
 
-    /* CONTACT FORM */
+    /* Contact Form */
 
     .contact-form {
         grid-template-columns: 1fr;
@@ -1558,6 +1608,15 @@ main section h2 {
 /**************************Responsive Styling Ends*************************/
 
 
+
+
+
+
+
+
+
+/********************Project Page***************************/
+
 .project-detail-page {
     min-height: 100vh;
     background: var(--cream);
@@ -1580,12 +1639,9 @@ main section h2 {
 }
 
 .project-hero img {
-
     position: static;
-
     width: 100%;
     height: auto;
-
 }
 
 .project-eyebrow {
@@ -1612,15 +1668,10 @@ main section h2 {
 }
 
 .project-gold-line {
-
     width: 120px;
-
     height: 2px;
-
     background: var(--gold);
-
     margin: 0 auto 60px;
-
 }
 
 .project-featured-media {
@@ -1723,21 +1774,18 @@ main section h2 {
 }
 
 
-/******************PROJECT PRESENTATION************************/
+/******************Project Presentation************************/
 .project-presentation {
     position: relative;
     width: 100%;
     max-width: 1100px;
     aspect-ratio: 16 / 9;
-
     margin: 0 auto;
     padding: 10px;
     box-sizing: border-box;
-
     background: var(--navy);
     border: 2px solid var(--gold);
     border-radius: 5px;
-
     overflow: hidden;
 }
 
@@ -1745,7 +1793,6 @@ main section h2 {
     display: block;
     width: 100%;
     height: 100%;
-
     border: none;
     background: var(--navy);
 }
@@ -1755,7 +1802,6 @@ main section h2 {
 .project-presentation-caption {
     max-width: 900px;
     margin: 20px auto 0;
-
     color: var(--navy);
     font-size: 0.95rem;
     line-height: 1.6;
@@ -1764,8 +1810,7 @@ main section h2 {
 
 /* Responsive Presentation */
 
-\
-/* PRESENTATION LINK */
+/* Presentation Link */
 
 .project-presentation-links {
     display: flex;
@@ -1773,7 +1818,7 @@ main section h2 {
     margin-top: 25px;
 }
 
-/* PRESENTATION BUTTON */
+/* Presentation Button */
 
 .project-presentation-button {
     display: inline-block;
@@ -1793,14 +1838,13 @@ main section h2 {
     transition: var(--transition);
 }
 
-/* PRESENTATION BUTTON HOVER */
+/* Presentation Button Hover */
 
 .project-presentation-button:hover {
     background: var(--ocean-blue);
     color: var(--cream);
     border-color: var(--gold);
 }
-
 
 @media screen and (max-width: 700px) {
 
@@ -1814,7 +1858,6 @@ main section h2 {
         padding: 0 10px;
     }
 }
-
 
 .project-video-caption {
     margin-top: 20px;
@@ -1830,8 +1873,7 @@ main section h2 {
     align-items: center;
 }
 
-
-/* SYNOPSIS IMAGE */
+/* Synopsis Image */
 
 .project-synopsis-image {
     display: flex;
@@ -1848,7 +1890,7 @@ main section h2 {
     border-radius: 5px;
 }
 
-/* SYNOPSIS TEXT */
+/* Synopsis Text */
 
 .project-synopsis-text {
     color: var(--navy);
@@ -1868,8 +1910,6 @@ main section h2 {
 }
 
 
-/* INDIVIDUAL ITEMS */
-
 .project-bts-item {
     width: 100%;
     overflow: hidden;
@@ -1879,7 +1919,7 @@ main section h2 {
 }
 
 
-/* BTS IMAGES */
+/* BTS Images */
 
 .project-bts-item img {
     display: block;
@@ -1890,7 +1930,7 @@ main section h2 {
 }
 
 
-/* BTS VIDEO */
+/* BTS Video */
 
 .project-bts-item video {
     display: block;
@@ -1907,8 +1947,7 @@ main section h2 {
     align-items: center;
 }
 
-
-/* ABOUT TEXT */
+/* About */
 
 .project-about-text p {
     font-size: 1.15rem;
@@ -1919,7 +1958,7 @@ main section h2 {
 }
 
 
-/* ABOUT IMAGE */
+/* About Image */
 
 .project-about-image img {
     display: block;
@@ -1937,7 +1976,7 @@ main section h2 {
 }
 
 
-/* MAKING VIDEO */
+/* Making Video */
 
 .project-making-video video {
     display: block;
@@ -1948,7 +1987,7 @@ main section h2 {
     background: var(--navy);
 }
 
-/* MAKING TEXT */
+/* Making Text */
 .project-making-text p {
     font-size: 1.15rem;
     line-height: 1.8;
@@ -1962,7 +2001,6 @@ main section h2 {
     margin: 0 auto;
     text-align: center;
 }
-
 
 .project-role-content p {
     font-size: 1.15rem;
@@ -2046,7 +2084,7 @@ main section h2 {
     }
     .project-image-gallery,
     .project-bts-gallery {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -2105,726 +2143,444 @@ main section h2 {
 }
 
 
-/*************************************************
-**************************************************
-        ABOUT PAGE — THE CAPTAIN'S LOG
-**************************************************
-*************************************************/
 
 
-/* PAPER TEXTURE BACKGROUND */
+
+
+
+
+
+
+
+
+/*******************************************About Page - Cpt. Page***************************************************/
+
+/* Texture Background*/
 
 .about-page {
-
     background-color: var(--cream);
-
     background-image:
         linear-gradient(
             rgba(239, 227, 219, 0.55),
             rgba(239, 227, 219, 0.55)
         ),
         url("Images/PaperTexture.jpg");
-
     background-repeat: no-repeat;
-
     background-size: cover;
-
     background-position: center;
-
     background-attachment: fixed;
-
 }
 
 
-/* MAIN JOURNAL CONTAINER */
+/* Journal Container */
 
 .captains-log {
-
     min-height: 100vh;
-
     padding: 140px 0 60px;
-
     background: transparent;
-
     --journal-ink: #856e4a;
-
     --journal-font: "Caveat", cursive;
-
 }
 
 
-/* HANDWRITTEN TEXT */
-
+/* Handwritten Text */
 .log-handwriting {
-
     font-family: var(--journal-font);
-
     font-size: 1.8rem;
-
     line-height: 1.4;
-
     color: var(--journal-ink);
-
 }
 
 
-/* JOURNAL ENTRY NUMBER */
-
+/* Journal Entry */
 .log-entry-number {
-
     font-family: var(--journal-font);
-
     font-size: 1.5rem;
-
     color: var(--journal-ink);
-
     margin-bottom: 15px;
-
 }
 
-
-/*************************************************
-    JOURNAL COVER
-*************************************************/
+/*Journal Cover*/
 
 .log-cover {
-
     width: 90%;
-
     max-width: var(--content-width);
-
     margin: 0 auto 80px;
-
     text-align: center;
-
 }
 
 .log-compass {
-
     display: block;
-
     width: 110px;
-
     height: auto;
-
     margin: 0 auto 25px;
-
 }
 
 .log-kicker {
-
     font-size: 0.85rem;
-
     letter-spacing: 4px;
-
     color: var(--journal-ink);
-
     margin-bottom: 20px;
-
 }
 
 .log-cover .section-title {
-
     font-size: clamp(2.8rem, 6vw, 5.5rem);
-
     font-weight: normal;
-
     margin-bottom: 25px;
-
 }
 
 .log-cover .project-section-line {
-
     margin-bottom: 25px;
-
 }
 
-
-/*************************************************
-    LOG ENTRY 01 — INTRODUCTION
-*************************************************/
+/*Log Entry 1*/
 
 .log-introduction {
-
     margin: 60px auto 100px;
-
     position: relative;
-
 }
 
 .log-introduction .introduction-kicker {
-
     color: var(--navy);
-
 }
 
 .log-introduction .introduction-description {
-
     max-width: 700px;
-
     margin-bottom: 25px;
-
 }
 
-
-/*************************************************
-    SHARED JOURNAL SECTIONS
-*************************************************/
+/*Shared Journal Section*/
 
 .log-section {
-
     width: 90%;
-
     max-width: var(--content-width);
-
     margin: 0 auto;
-
     padding: 90px 0;
-
     text-align: center;
-
 }
 
-
-/* OVERRIDE GLOBAL MAIN HEADING SIZE */
+/* Heading Overide */
 
 .captains-log .project-section-title {
-
     font-size: clamp(2rem, 4vw, 3.5rem);
-
     font-weight: normal;
-
 }
-
 
 .log-description {
-
     max-width: 800px;
-
     margin: 0 auto 35px;
-
     font-size: 1.15rem;
-
     line-height: 1.8;
-
     color: var(--dark-text);
-
 }
 
-
-/*************************************************
-    LOG ENTRY 02 — VOYAGE TIMELINE
-*************************************************/
+/*Log Entry 2*/
 
 .log-timeline {
-
     position: relative;
-
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 50px;
-
     margin-top: 60px;
-
 }
 
-
-/* DOTTED SAILING ROUTE */
+/* Sailing Route */
 
 .log-timeline::before {
-
     content: "";
-
     position: absolute;
-
     top: 35px;
-
     left: 16%;
-
     right: 16%;
-
     border-top: 2px dashed var(--journal-ink);
-
 }
-
 
 .log-timeline-item {
-
     position: relative;
-
     padding: 0 15px;
-
 }
-
 
 .log-timeline-marker {
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     width: 70px;
-
     height: 70px;
-
     margin: 0 auto 25px;
-
     background: var(--navy);
-
     color: var(--cream);
-
     border: var(--border);
-
     border-radius: 50%;
-
     font-size: 2rem;
-
 }
-
 
 .log-timeline-item h3 {
-
     font-size: 1.7rem;
-
     font-weight: normal;
-
     margin: 10px 0 20px;
-
 }
-
 
 .log-timeline-item p:not(.log-handwriting) {
-
     font-size: 1.05rem;
-
     line-height: 1.8;
-
 }
 
-
-/*************************************************
-    LOG ENTRY 03 — TOOLS OF THE TRADE
-*************************************************/
+/*Log Entry 3*/
 
 .log-category {
-
     font-size: 1.5rem;
-
     font-weight: normal;
-
     margin: 40px 0 20px;
-
 }
 
-
-/*************************************************
-    POLAROID PHOTOGRAPHS
-*************************************************/
+/*Polariod Image*/
 
 .log-polaroid {
-
     position: relative;
-
     margin: 0;
-
     padding: 12px 12px 5px;
-
     background: #faf4e9;
-
     border: 1px solid var(--gold);
-
     box-shadow: 4px 8px 18px rgba(36, 44, 70, 0.15);
-
     transform: rotate(-3deg);
-
     transition: transform var(--transition);
-
 }
 
 
-/* TAPE ABOVE PHOTOGRAPH */
+/* Tape */
 
 .log-polaroid::before {
-
     content: "";
-
     position: absolute;
-
     top: -15px;
-
     left: 50%;
-
     width: 100px;
-
     height: 30px;
-
     background: rgba(199, 152, 66, 0.40);
-
     transform: translateX(-50%) rotate(-5deg);
-
     z-index: 1;
-
     pointer-events: none;
-
 }
-
 
 .log-polaroid img {
-
     display: block;
-
     width: 100%;
-
     aspect-ratio: 1 / 1;
-
     object-fit: cover;
-
 }
 
-
 .log-polaroid figcaption {
-
     font-family: var(--journal-font);
-
     font-size: 1.6rem;
-
     color: var(--journal-ink);
-
     text-align: center;
-
     padding: 15px 5px;
-
 }
 
 
 .log-polaroid:hover {
-
     transform: rotate(0deg) scale(1.02);
-
 }
 
-
-/* PERSONAL PORTRAIT */
+/* Portrait */
 
 .log-portrait {
-
     width: 90%;
-
     max-width: 450px;
-
     transform: rotate(3deg);
-
 }
-
 
 .log-portrait img {
-
     aspect-ratio: 4 / 5;
-
     object-fit: cover;
-
 }
 
-
-/*************************************************
-    LOG ENTRY 04 — SCRAPBOOK
-*************************************************/
+/*Log Entry 4*/
 
 .log-scrapbook {
-
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 45px;
-
     max-width: 1100px;
-
     margin: 60px auto 0;
-
 }
-
 
 .log-scrapbook .log-polaroid:nth-child(2) {
-
     transform: rotate(3deg);
-
 }
-
 
 .log-scrapbook .log-polaroid:nth-child(3) {
-
     transform: rotate(-2deg);
-
 }
-
 
 .log-scrapbook .log-polaroid:hover {
-
     transform: rotate(0deg) scale(1.02);
-
 }
 
-
-/*************************************************
-    LOG ENTRY 05 — ON THE HORIZON
-*************************************************/
+/*Log Entry 5*/
 
 .log-horizon .set-sail-buttons {
-
     margin-top: 35px;
-
 }
 
-
-
-/*************************************************
-    MK STUDIO — UNIVERSAL FOOTER
-*************************************************/
+/*********************************MK Studio Footer***********************************/
 
 .studio-footer {
-
     width: 100%;
-
     padding: 20px 20px 40px;
-
     background: transparent;
-
     color: var(--navy);
-
     text-align: center;
-
     border-top: 2px solid var(--gold);
-
 }
 
-
-/* FOOTER LOGO */
+/* Footer Logo */
 
 .studio-footer img {
-
     display: block;
-
     width: 80px;
-
     height: auto;
-
     margin: 0 auto 20px;
-
 }
 
-
-/* STUDIO MOTTO */
+/* Studio Motto */
 
 .studio-motto {
-
     font-family: var(--journal-font);
-
     font-size: 1.8rem;
-
     line-height: 1.4;
-
     color: var(--journal-ink);
-
     margin: 20px auto 15px;
-
     max-width: 1100px;
-
 }
 
-
-/* COPYRIGHT */
+/* Copyright */
 
 .studio-copyright {
-
     font-size: 0.85rem;
-
     color: var(--navy);
-
     margin-top: 15px;
-
 }
 
-
-/* RESPONSIVE FOOTER */
+/* Response Footer */
 
 @media (max-width: 600px) {
-
     .studio-footer {
-
         padding: 25px 20px 30px;
-
     }
 
     .studio-footer img {
-
         width: 65px;
-
     }
 
     .studio-motto {
-
         font-size: 1.5rem;
-
     }
-
 }
 
+/*********************************MK Studio Footer Ends***********************************/
 
-/*************************************************
-    MK STUDIO FOOTER ENDS
-*************************************************/
 
-/*************************************************
-    RESPONSIVE STYLING
-*************************************************/
+
+
+
+
+
+
+
+/*************************************************Responsive Styling*************************************************/
 
 @media (max-width: 1000px) {
-
     .log-timeline {
-
         gap: 20px;
-
     }
 
     .log-scrapbook {
-
         gap: 25px;
-
     }
-
 }
 
 
 @media (max-width: 800px) {
-
     .log-section {
-
         padding: 65px 0;
-
     }
 
     .log-timeline {
-
         grid-template-columns: 1fr;
-
         gap: 45px;
-
     }
 
     .log-timeline::before {
-
         display: none;
-
     }
 
     .log-timeline-item {
-
         max-width: 500px;
-
         margin: 0 auto;
-
     }
 
     .log-scrapbook {
-
         grid-template-columns: 1fr;
-
         gap: 45px;
-
     }
 
     .log-scrapbook .log-polaroid {
-
         width: 85%;
-
         max-width: 350px;
-
         margin: 0 auto;
-
     }
 
     .log-introduction {
-
         margin-bottom: 65px;
-
     }
-
 }
 
-
 @media (max-width: 600px) {
-
     .captains-log {
-
         padding-top: 120px;
-
     }
 
     .log-cover {
-
         margin-bottom: 50px;
-
     }
 
     .log-compass {
-
         width: 80px;
-
     }
 
     .log-kicker {
-
         letter-spacing: 2px;
-
     }
 
     .log-description {
-
         font-size: 1rem;
-
     }
 
     .log-handwriting {
-
         font-size: 1.5rem;
-
     }
-
 }
 
 
 @media (prefers-reduced-motion: reduce) {
 
     .log-polaroid {
-
         transition: none;
-
     }
 
     .log-polaroid:hover,
 
     .log-scrapbook .log-polaroid:hover {
-
         transform: none;
-
     }
-
 }
 
 @media (max-width: 800px) {
-
     .about-page {
         background-attachment: scroll;
     }
-
 }
-/*************************************************
-        ABOUT PAGE ENDS
-*************************************************/
+/*************************************************About Page Ends*************************************************/
 
 
